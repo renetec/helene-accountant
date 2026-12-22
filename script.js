@@ -39,20 +39,49 @@ document.addEventListener('DOMContentLoaded', () => {
         card.style.transition = `all 0.6s ease ${index * 0.1}s`; // Staggered delay
         observer.observe(card);
     });
-    // Secure Email Logic
+
+    // The address is assembled here so that it never appears whole in the HTML,
+    // which keeps it away from basic spam harvesters.
     const emailLink = document.getElementById('secure-email');
-    if (emailLink) {
-        emailLink.addEventListener('click', function (e) {
-            e.preventDefault();
-            const user = this.getAttribute('data-user');
-            const domain = this.getAttribute('data-domain');
-            const email = `${user}@${domain}`;
+    const emailButton = document.getElementById('email-button');
+    const copyButton = document.getElementById('copy-email');
+    if (emailLink && emailButton && copyButton) {
+        const email = `${emailLink.dataset.user}@${emailLink.dataset.domain}`;
+        const subject = 'Demande de rendez-vous';
+        const body = [
+            'Bonjour Hélène,',
+            '',
+            "J'aimerais prendre rendez-vous.",
+            '',
+            'Mon nom : ',
+            'Mon téléphone : ',
+            'Mon besoin : ',
+            'Mes disponibilités : '
+        ].join('\r\n');
 
-            this.textContent = email;
-            window.location.href = `mailto:${email}`;
+        emailLink.textContent = email;
+        emailLink.href = `mailto:${email}`;
+        emailButton.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        emailButton.hidden = false;
 
-            // Optional: Revert text after a delay if desired, or keep it revealed
-            // setTimeout(() => { this.textContent = "Cliquez pour afficher"; }, 5000);
-        });
+        // For visitors who use webmail and have no email app to open
+        if (navigator.clipboard) {
+            const copyLabel = copyButton.textContent;
+            copyButton.hidden = false;
+            copyButton.addEventListener('click', async () => {
+                try {
+                    await navigator.clipboard.writeText(email);
+                    copyButton.textContent = 'Adresse copiée';
+                } catch {
+                    copyButton.textContent = 'Copie impossible';
+                }
+                setTimeout(() => { copyButton.textContent = copyLabel; }, 3000);
+            });
+        }
+    }
+
+    const currentYear = document.getElementById('current-year');
+    if (currentYear) {
+        currentYear.textContent = new Date().getFullYear();
     }
 });
