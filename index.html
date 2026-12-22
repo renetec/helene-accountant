@@ -120,15 +120,30 @@
             </div>
         </section>
 
+        <section id="about" class="about">
+            <div class="container about-container">
+                <h2 class="section-title">À propos</h2>
+                <!-- BROUILLON : remplacer les passages entre crochets et retirer la mention avant la mise en ligne -->
+                <p class="draft-note">Brouillon : texte à confirmer avec Hélène</p>
+                <p>Je m'appelle Hélène Delisle et je suis comptable. J'accompagne les particuliers et les entreprises :
+                    comptabilité, impôts, rapports de taxes, retenues à la source et démarrage d'entreprise.</p>
+                <p><mark>[Parcours : formation, titre professionnel s'il y a lieu, années d'expérience]</mark></p>
+                <p><mark>[Clientèle et région desservie, rencontres en personne ou à distance]</mark></p>
+                <p><mark>[Une phrase personnelle : ce qu'Hélène aime dans son travail, sa façon d'aider ses clients]</mark></p>
+            </div>
+        </section>
+
         <section id="contact" class="contact">
             <div class="contact-container glass-effect">
                 <div class="contact-info">
-                    <h2>Prêt à optimiser vos finances ?</h2>
-                    <p>Contactez-moi dès aujourd'hui pour une consultation personnalisée.</p>
+                    <h2>Prenons rendez-vous</h2>
+                    <p>Écrivez-moi quelques mots sur vos besoins et vos disponibilités.</p>
+                    <a class="btn-primary email-button" id="email-button" hidden>Écrire à Hélène</a>
                     <div class="contact-detail">
                         <span class="label">Courriel</span>
-                        <a href="#" class="email-link" id="secure-email" data-user="helene.delisle"
-                            data-domain="live.ca">Cliquez pour afficher</a>
+                        <a class="email-link" id="secure-email" data-user="helene.delisle"
+                            data-domain="live.ca">helene.delisle [arobase] live.ca</a>
+                        <button type="button" class="copy-button" id="copy-email" aria-live="polite" hidden>Copier l'adresse</button>
                     </div>
                 </div>
                 <div class="contact-form-placeholder">
@@ -140,7 +155,7 @@
     </main>
 
     <footer>
-        <p>&copy; 2025 Hélène Delisle. Tous droits réservés.</p>
+        <p>&copy; <span id="current-year">2026</span> Hélène Delisle. Tous droits réservés.</p>
     </footer>
 
     <script src="script.js"></script>
